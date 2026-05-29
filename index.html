@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>REX — Natural History Museum</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+::selection{background:#111;color:#fcfcfc}
+body{background:#fcfcfc;color:#111;font-family:'Inter',sans-serif;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ls{from{opacity:0;transform:translateY(110px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+@keyframes ovIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ovOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(14px)}}
+
+/* ── HERO ── */
+#hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:0}
+#bgv.on{animation:vfade 1.5s ease forwards}
+#logo svg{width:100%;fill:#111;display:block}
+.lp{opacity:0;transform:translateY(110px);animation:ls 1.1s cubic-bezier(0.16,1,0.3,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.21s}.d3{animation-delay:.27s}
+.d4{animation-delay:.42s}.d5{animation-delay:.48s}.d6{animation-delay:.54s}
+.d7{animation-delay:.69s}.d8{animation-delay:.75s}.d9{animation-delay:.81s}.d10{animation-delay:.87s}
+#nav{display:flex;align-items:flex-start;justify-content:space-between;margin-top:28px;opacity:0;animation:fup .7s ease .65s forwards}
+.mono10{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1.75}
+.nlinks a{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#1f2937;text-decoration:none;line-height:1.75;cursor:pointer}
+.nlinks a:hover{text-decoration:underline;color:#000}
+.narr svg{color:#9ca3af}
+#ham{cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:4px 0;margin-left:20px;flex-shrink:0;z-index:50}
+#ham span{display:block;width:30px;height:1.5px;background:#111;transition:transform .28s ease}
+#ham.open span:nth-child(1){transform:rotate(45deg) translate(5px,5.5px)}
+#ham.open span:nth-child(2){transform:rotate(-45deg) translate(5px,-5.5px)}
+#mmenu{display:none;position:relative;z-index:40;background:#fcfcfc;border-bottom:1px solid #e5e7eb;padding:28px 24px}
+#mmenu.on{display:block;animation:fup .25s ease}
+#mmenu a{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#111;text-decoration:none;margin-bottom:20px;cursor:pointer}
+#lsb{padding:0 60px;margin-top:72px;width:310px;position:relative;z-index:10}
+.a1{opacity:0;animation:fup .7s ease .58s forwards}
+.a2{opacity:0;animation:fup .7s ease .73s forwards}
+.a3{opacity:0;animation:fup .7s ease .88s forwards}
+.a4{opacity:0;animation:fup .7s ease 1.03s forwards}
+.sind{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.sind span{font-family:'JetBrains Mono',monospace;font-size:11px}
+.sind i{display:block;width:56px;height:1.5px;background:rgba(0,0,0,.18)}
+#hh{font-size:clamp(2.8rem,4.8vw,4.8rem);font-weight:400;letter-spacing:-.04em;line-height:1;margin:0 0 22px}
+#hd{font-size:13px;color:#374151;width:230px;line-height:1.6;margin:0 0 28px}
+#cta{display:inline-flex;border:none;background:none;padding:0;cursor:pointer;border-radius:7px;overflow:hidden}
+.ctai{background:#1a1a1a;padding:13px 22px;border:1px solid #1a1a1a;border-radius:7px;display:flex;align-items:center;gap:9px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+#cta:hover .ctai{transform:translateY(-.5px);box-shadow:3px 3px 0 rgba(17,17,17,.45)}
+.ctasl{position:absolute;inset:0;background:#fcfcfc;transform:translateX(-101%);transition:transform .65s cubic-bezier(0.16,1,0.3,1);z-index:0}
+#cta:hover .ctasl{transform:translateX(0)}
+.ctaic{position:relative;z-index:1;display:flex;align-items:center;color:#fff;transition:transform .25s,color .25s}
+#cta:hover .ctaic{transform:scale(1.08) rotate(-11deg) translateY(-3px);color:#111}
+.ctat{font-size:14px;font-weight:500;color:#fff;position:relative;z-index:1;transition:color .25s}
+#cta:hover .ctat{color:#111}
+#rsb{position:absolute;right:60px;top:248px;width:190px;z-index:10}
+.ra{opacity:0;animation:fup .7s ease forwards}
+.ra1{animation-delay:.88s}.ra2{animation-delay:1.03s}.ra3{animation-delay:1.18s}.ra4{animation-delay:1.33s}
+.rtt{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px}
+.rts{font-family:'JetBrains Mono',monospace;font-size:11px;color:#4b5563;line-height:1.6}
+.rsl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
+.rsv{font-size:13px;font-weight:500}
+.vbtn{display:flex;align-items:center;gap:9px;cursor:pointer;background:none;border:none;margin-top:14px;padding:0;font-family:inherit}
+.vc{width:38px;height:38px;border-radius:50%;border:1px solid #9ca3af;display:flex;align-items:center;justify-content:center;transition:all .22s;color:#111}
+.vbtn:hover .vc{background:#111;border-color:#111;color:#fff}
+.vl{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+#sci{position:absolute;bottom:36px;left:60px;display:flex;align-items:center;gap:14px;z-index:10;opacity:0;animation:fup .7s ease 1.15s forwards}
+.scr{width:44px;height:44px;border-radius:50%;border:1px solid #d1d5db;display:flex;align-items:center;justify-content:center;gap:4px}
+.scb{width:1px;height:11px;background:#4b5563}
+.sct{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;font-weight:600}
+header{padding:22px 22px 0;z-index:20;position:relative}
+
+/* ── SECTION 2 ── */
+#s2{position:relative;width:100%;min-height:72vh;background:#fcfcfc;display:flex;flex-direction:column;align-items:center;padding:88px 28px 0;z-index:20}
+.s2l{display:flex;align-items:center;gap:10px;margin-bottom:44px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.s2l.on{opacity:1;transform:translateY(0)}
+.s2h{font-size:clamp(1.9rem,4vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:#111;max-width:940px;text-align:center;margin-bottom:44px;opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(0.16,1,0.3,1),transform .8s cubic-bezier(0.16,1,0.3,1)}
+.s2h.on{opacity:1;transform:translateY(0)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:88px}
+.pb{padding:9px 16px;border-radius:9999px;border:1px solid #d1d5db;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;background:rgba(255,255,255,.5);color:#374151;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;opacity:0;transform:translateY(14px);transition:background .22s,color .22s,border-color .22s,opacity .45s,transform .45s}
+.pb.on{opacity:1;transform:translateY(0)}
+.pb:hover{background:#111;color:#fff;border-color:#111}
+.s2sp{min-height:320px;width:100%}
+.s2bot{position:absolute;bottom:0;left:0;right:0;padding:0 60px 28px;display:flex;justify-content:space-between;pointer-events:none}
+.s2bot span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af;font-weight:500}
+
+/* ── SECTION 3 ── */
+#s3{position:relative;width:100%;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;z-index:30}
+#ptero{position:absolute;top:0;left:50%;transform:translate(-50%,-65%);width:clamp(820px,105vw,1080px);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s ease,transform 1.2s ease}
+#ptero.on{opacity:1;transform:translate(-50%,-77%)}
+#ptero img{width:100%;display:block}
+.s3hd{padding:180px 60px 56px;z-index:10;position:relative}
+.s3hr{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;align-items:flex-start}
+.s3h2{font-size:clamp(1.7rem,3.6vw,3.8rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:#fff;flex:1 1 480px;max-width:700px}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid #4b5563;background:#000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;vertical-align:middle;margin:0 5px;transform:translateY(-3px);transition:background .22s,border-color .22s}
+.ic:hover{background:#fff;border-color:#fff}
+.ic:hover svg{color:#111!important}
+.s3rt{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:#6b7280;text-transform:uppercase;line-height:1.75;margin-bottom:20px}
+.dps{display:flex;gap:7px;flex-wrap:wrap}
+.dp{padding:7px 18px;border-radius:9999px;border:1px solid #4b5563;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#d1d5db;background:transparent;cursor:pointer;transition:all .22s;font-family:'JetBrains Mono',monospace}
+.dp:hover{background:#fff;color:#111;border-color:#fff}
+.dv{height:1px;background:#1f2937;margin:0 60px}
+.tc{display:flex;min-height:560px;position:relative;z-index:10}
+.lp2{width:35%;border-right:1px solid #1f2937;display:flex;flex-direction:column;justify-content:space-between;padding:28px;position:relative}
+.strs{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.28em;color:#6b7280}
+.iw{position:relative;flex:1;margin:14px 0;min-height:260px;overflow:hidden}
+.iw img{position:absolute;inset:0;width:80%;height:80%;margin:auto;object-fit:contain;mix-blend-mode:lighten;opacity:0;transition:opacity .7s ease}
+.iw img.on{opacity:1}
+.ctr{display:flex;align-items:center;gap:7px;height:18px;overflow:hidden}
+#cn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#888;transition:transform .35s ease,opacity .35s ease}
+.cd{font-family:'JetBrains Mono',monospace;font-size:10px;color:#333}
+.ct{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#888}
+.rp{flex:1;display:flex;flex-direction:column}
+.tb{border-bottom:1px solid #1f2937;padding:22px 28px;display:flex;justify-content:space-between;align-items:center}
+.tb span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6b7280;text-transform:uppercase}
+.clw{height:16px;overflow:hidden}
+#clb{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6b7280;text-transform:uppercase;display:block;transition:transform .3s ease,opacity .3s ease}
+.chi{border-bottom:1px solid rgba(75,85,99,.45);padding:28px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.chn{font-size:clamp(1.3rem,1.9vw,1.9rem);font-weight:500;letter-spacing:-.02em;transition:color .25s;color:#444}
+.chi.on .chn,.chi:hover .chn{color:#fff}
+.ca{opacity:0;transform:translateX(-7px);transition:opacity .25s,transform .25s}
+.chi.on .ca{opacity:1;transform:translateX(0)}
+.s3fd{height:1px;background:#1f2937}
+.s3ft{font-family:'JetBrains Mono',monospace;padding:28px 60px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;background:#0a0a0a}
+svg{display:inline-block;vertical-align:middle}
+
+/* ── OVERLAY ── */
+#overlay{position:fixed;inset:0;z-index:1000;background:#fcfcfc;overflow-y:auto;display:none}
+#overlay.open{display:block;animation:ovIn .4s cubic-bezier(0.16,1,0.3,1) forwards}
+#overlay.closing{animation:ovOut .25s ease forwards}
+.ov-inner{max-width:900px;margin:0 auto;padding:56px 40px 100px}
+.ov-back{display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:none;border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b7280;padding:0;margin-bottom:52px;transition:color .2s}
+.ov-back:hover{color:#111}
+.ov-back:hover svg{transform:translateX(-4px)}
+.ov-back svg{transition:transform .2s}
+.ov-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9ca3af;margin-bottom:14px}
+.ov-title{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:400;letter-spacing:-.04em;line-height:1;color:#111;margin-bottom:30px}
+.ov-div{height:1px;background:#e5e7eb;margin-bottom:38px}
+.ov-img{width:100%;max-height:420px;object-fit:contain;margin-bottom:40px;display:block;background:#f9f9f9;border-radius:8px}
+.ov-stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:40px}
+.ov-stat{flex:1;min-width:120px;padding:18px 22px;border-right:1px solid #e5e7eb}
+.ov-stat:last-child{border-right:none}
+.ov-sl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9ca3af;margin-bottom:5px}
+.ov-sv{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;color:#111}
+.ov-body{font-size:15px;line-height:1.78;color:#374151;margin-bottom:26px}
+.ov-body strong{color:#111;font-weight:500}
+.ov-body em{font-style:italic}
+.ov-sh{font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#111;font-weight:700;margin:40px 0 14px;padding-top:8px;border-top:1px solid #f0f0f0}
+.ov-facts{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.ov-facts li{display:flex;gap:13px;align-items:flex-start;font-size:14px;color:#374151;line-height:1.65}
+.ov-facts li::before{content:'→';font-family:'JetBrains Mono',monospace;font-size:11px;color:#9ca3af;flex-shrink:0;margin-top:2px}
+.ov-dark{background:#0a0a0a;color:#fff;border-radius:12px;padding:38px;margin-top:40px}
+.ov-dark .ov-sh{color:#fff;border-top-color:#1f2937}
+.ov-dark .ov-body{color:#9ca3af}
+.ov-dark .ov-facts li{color:#9ca3af}
+.ov-dark .ov-facts li::before{color:#444}
+/* stat box (key facts box) */
+.ov-keybox{border:1px solid #e5e7eb;border-radius:8px;padding:28px 32px;margin-top:32px;background:#fafafa}
+.ov-keybox-row{display:flex;gap:8px;margin-bottom:10px;font-size:14px;color:#374151;align-items:flex-start}
+.ov-keybox-row:last-child{margin-bottom:0}
+.ov-keybox-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af;min-width:80px;padding-top:2px}
+.ov-keybox-val{color:#111;font-weight:500}
+/* dinosaur grid */
+.dino-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:16px}
+.dcard{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;transition:box-shadow .22s,transform .22s;background:#fff}
+.dcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.1);transform:translateY(-2px)}
+.dcard-img{width:100%;height:180px;object-fit:cover;background:#f4f4f4;display:block}
+.dcard-body{padding:18px 20px 22px}
+.dcard-cat{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9ca3af;margin-bottom:6px}
+.dcard-name{font-size:1.1rem;font-weight:500;letter-spacing:-.02em;color:#111;margin-bottom:10px}
+.dcard-desc{font-size:13px;color:#4b5563;line-height:1.6;margin-bottom:14px}
+.dcard-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+.dcard-stat{display:flex;flex-direction:column}
+.dcard-sl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af}
+.dcard-sv{font-size:12px;font-weight:500;color:#111}
+.dcard-facts{list-style:none;display:flex;flex-direction:column;gap:6px}
+.dcard-facts li{font-size:12px;color:#6b7280;line-height:1.5;padding-left:14px;position:relative}
+.dcard-facts li::before{content:'·';position:absolute;left:0;color:#9ca3af;font-weight:700}
+/* timeline for ancient life */
+.tl-row{display:flex;gap:20px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.tl-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:#9ca3af;min-width:72px;padding-top:3px;text-transform:uppercase}
+.tl-content{}
+.tl-title{font-size:14px;font-weight:600;color:#111;margin-bottom:5px}
+.tl-body{font-size:13px;color:#4b5563;line-height:1.65}
+/* gem grid */
+.gem-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+.gem-box{border:1px solid #e5e7eb;border-radius:8px;padding:18px 20px}
+.gem-box h4{font-size:12px;font-weight:600;color:#111;margin-bottom:10px;font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.gem-box ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.gem-box ul li{font-size:13px;color:#4b5563;padding-left:12px;position:relative}
+.gem-box ul li::before{content:'·';position:absolute;left:0;color:#9ca3af;font-weight:700}
+
+@media(max-width:720px){
+  #lsb{padding:0 22px;width:100%}
+  #rsb,#sci{display:none}
+  #nav .narr,.ncol,.nlinks{display:none}
+  .s3hd{padding:130px 22px 40px}
+  .s3hr{flex-direction:column;gap:20px}
+  .dv{margin:0}
+  .lp2{width:100%;border-right:none;border-bottom:1px solid #1f2937;min-height:280px}
+  .tc{flex-direction:column}
+  .s2bot{display:none}
+  .ov-inner{padding:36px 18px 80px}
+  .ov-stats{flex-direction:column}
+  .ov-stat{border-right:none;border-bottom:1px solid #e5e7eb}
+  .ov-stat:last-child{border-bottom:none}
+  .dino-grid{grid-template-columns:1fr}
+  .gem-cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay"><div class="ov-inner" id="ovc"></div></div>
+
+<!-- HERO -->
+<section id="hero">
+  <video id="bgv" autoplay loop muted playsinline preload="none">
+    <source src="https://res.cloudinary.com/dsdxaxkiz/video/upload/v1779624998/magnific_use-img-2-as-the-exact-ba_Piu3X0W42C_wnrc8f.mp4" type="video/mp4"/>
+  </video>
+  <header>
+    <h1 id="logo"><svg viewBox="0 0 840 100" xmlns="http://www.w3.org/2000/svg" aria-label="REX">
+      <polygon class="lp d1" points="0,0 14,0 14,100 0,100"/>
+      <path class="lp d2" d="M14,0 L180,0 Q214,0 214,40 Q214,70 180,75 L214,100 L196,100 L163,76 L14,76 L14,62 L180,62 Q200,62 200,40 Q200,18 180,18 L14,18 Z" style="fill:#111"/>
+      <polygon class="lp d4" points="280,0 294,0 294,100 280,100"/>
+      <polygon class="lp d5" points="294,0 494,0 494,18 294,18"/>
+      <polygon class="lp d6" points="294,43 460,43 460,57 294,57"/>
+      <polygon class="lp d3" points="294,82 494,82 494,100 294,100"/>
+      <polygon class="lp d7" points="560,0 582,0 700,100 678,100"/>
+      <polygon class="lp d8" points="818,0 840,0 718,100 696,100"/>
+      <polygon class="lp d9" points="560,82 582,82 840,0 818,0"/>
+      <polygon class="lp d10" points="678,0 700,0 582,100 560,100"/>
+    </svg></h1>
+    <div id="nav">
+      <div class="ncol mono10"><div>Natura</div><div>History</div><div>Museum</div></div>
+      <div class="narr"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div style="flex:1;max-width:30%"><div class="mono10" style="color:#1f2937;letter-spacing:.18em">Exploring the story of<br>life on earth through<br>science, discovery and wonder.</div></div>
+      <div class="narr"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="nlinks">
+        <a onclick="op('visit')">Visit</a><a onclick="op('exhibitions')">Exhibitions</a>
+        <a onclick="op('discover')">Discover</a><a onclick="op('learn')">Learn</a><a onclick="op('about')">About</a>
+      </div>
+      <div id="ham"><span></span><span></span></div>
+    </div>
+    <nav id="mmenu">
+      <a onclick="op('visit')">Visit</a><a onclick="op('exhibitions')">Exhibitions</a>
+      <a onclick="op('discover')">Discover</a><a onclick="op('learn')">Learn</a><a onclick="op('about')">About</a>
+    </nav>
+  </header>
+  <div id="lsb">
+    <div class="sind a1"><span class="mono" style="font-size:11px">01</span><i></i></div>
+    <h2 id="hh" class="a2">TIMELESS<br>WONDERS</h2>
+    <p id="hd" class="a3">Step into the natural world and<br>discover the stories written<br>millions of years ago.</p>
+    <button id="cta" class="a4" onclick="op('explorenow')">
+      <div class="ctai"><div class="ctasl"></div>
+        <span class="ctaic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6 2 3 8 3 12c0 5 4 9 9 9s9-4 9-9C21 6 18 2 12 2z"/><path d="M12 2v18"/><path d="M3 12h18"/></svg></span>
+        <span class="ctat">Explore Now</span>
+      </div>
+    </button>
+  </div>
+  <div id="rsb">
+    <div class="ra ra1" style="margin-bottom:20px"><div class="rtt">Tyrannosaurus Rex</div><div class="rts">Late Cretaceous Period<br>68–66 million years ago</div></div>
+    <div class="ra ra2" style="margin-bottom:10px"><div class="rsl">Length</div><div class="rsv">13 m</div></div>
+    <div class="ra ra3" style="margin-bottom:10px"><div class="rsl">Weight</div><div class="rsv">8–10 tons</div></div>
+    <button class="vbtn ra ra4" onclick="op('trex')">
+      <div class="vc"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <span class="vl">View Details</span>
+    </button>
+  </div>
+  <div id="sci">
+    <div class="scr"><div class="scb"></div><div class="scb"></div></div>
+    <span class="sct">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="s2">
+  <div class="s2l" id="s2l">
+    <span class="mono" style="font-size:10px;letter-spacing:.18em;color:#6b7280">[ 02 ]</span>
+    <span class="mono" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700">Explore Our World</span>
+  </div>
+  <h2 class="s2h" id="s2h">Unearth the stories of our planet's past<br>through fossils, minerals, and ancient wonders.</h2>
+  <div class="pills" id="prow">
+    <button class="pb" onclick="op('dinosaurs')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 3 1 9-7 6 4-1 2 4 4-8 4 1-1-9"/><circle cx="18" cy="6" r="2"/></svg>Dinosaurs</button>
+    <button class="pb" onclick="op('ancientlife')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.8-3.1 4-5 7-3"/><path d="M12 12c-2.5 2.5-2.5 6.5 0 9"/></svg>Ancient Life</button>
+    <button class="pb" onclick="op('minerals')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 3 6 6 6-6"/><path d="m6 21 6-6 6 6"/><path d="M3 9h18M3 15h18"/></svg>Minerals</button>
+    <button class="pb" onclick="op('fossils')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Fossils</button>
+    <button class="pb" onclick="op('learnmore')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Learn More</button>
+  </div>
+  <div class="s2sp"></div>
+  <div class="s2bot"><span>We don't just tell stories.</span><span>Paleontology (C) 2026</span></div>
+</section>
+
+<!-- SECTION 3 -->
+<section id="s3">
+  <div id="ptero"><img src="https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779625001/ChatGPT_Image_May_23_2026_12_24_44_PM_1_lv1dne.png" alt="Pterodactyl" loading="lazy"/></div>
+  <div class="s3hd">
+    <div class="s3hr">
+      <h2 class="s3h2">Curated from millions of years of wonder
+        <span style="display:inline-flex;gap:7px;align-items:center;vertical-align:middle;margin:0 8px">
+          <span class="ic" onclick="op('educational')"><svg width="20" height="20" fill="none" stroke="#9ca3af" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span class="ic" onclick="op('authentic')"><svg width="20" height="20" fill="none" stroke="#9ca3af" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg></span>
+          <span class="ic" onclick="op('inspiring')"><svg width="20" height="20" fill="none" stroke="#9ca3af" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span>
+        </span>&amp; discovery.
+      </h2>
+      <div>
+        <div class="s3rt">We don't just display fossils<br>we share Earth's story</div>
+        <div class="dps">
+          <button class="dp" onclick="op('educational')">Educational</button>
+          <button class="dp" onclick="op('authentic')">Authentic</button>
+          <button class="dp" onclick="op('inspiring')">Inspiring</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dv"></div>
+  <div class="tc">
+    <div class="lp2">
+      <div class="strs">***</div>
+      <div class="iw" id="iw"></div>
+      <div class="ctr"><div id="cn">01</div><div class="cd">/</div><div class="ct">05</div></div>
+    </div>
+    <div class="rp">
+      <div class="tb"><span>Explore the past. Understand the present.</span><div class="clw"><span id="clb">Chapter 01</span></div></div>
+      <div id="chl"></div>
+    </div>
+  </div>
+  <div class="s3fd"></div>
+  <div class="s3ft" style="display:flex;justify-content:space-between;align-items:center">
+    <span>Digging into our planet's past</span>
+    <span style="color:#555;letter-spacing:.1em">by <span style="color:#fff;font-weight:500">Varun</span></span>
+  </div>
+</section>
+
+<script>
+// ── CHAPTERS ──
+const CHS=[
+  {name:"Age of Dinosaurs",      img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624247/01_udnber.png",  page:"dinosaurs"},
+  {name:"Fossils of Ancient Life",img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624374/02_pmvxxl.png", page:"fossils"},
+  {name:"Reptiles of the Mesozoic",img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624236/03_hcp3jc.png",page:"ancientlife"},
+  {name:"Marine Fossil Gallery",  img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624256/04_get63z.png", page:"fossils"},
+  {name:"Prehistoric Giants",     img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624251/05_kz1tyu.png", page:"dinosaurs"}
+];
+let active=2;
+
+// ── JURASSIC WORLD DINOSAUR ROSTER ──
+const ROSTER=[
+  {name:"Tyrannosaurus Rex",  cat:"Apex Predator",    w:"8–10 tons",  h:"12–15 feet",t:"Late Cretaceous",   loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Tyrannosaurus_Rex_Skeleton.jpg/600px-Tyrannosaurus_Rex_Skeleton.jpg",
+   desc:"T. rex was the king of dinosaurs in the Jurassic World movies. Powerful, aggressive, and one of the strongest predators ever to walk the Earth.",
+   facts:["T. rex could crush bones easily with a bite force exceeding 35,000 newtons.","It became the hero dinosaur in the Jurassic World franchise.","Its tiny arms were actually very muscular — their exact function is still debated."]},
+  {name:"Velociraptor",       cat:"Pack Hunter",      w:"15–20 kg",   h:"1.5–2 feet", t:"Late Cretaceous",   loc:"Mongolia",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Velociraptor_mongoliensis.jpg/600px-Velociraptor_mongoliensis.jpg",
+   desc:"Velociraptors were smart, fast, and dangerous pack hunters shown throughout the Jurassic World series. Blue was the most iconic raptor.",
+   facts:["Blue was the most famous raptor in the Jurassic World franchise.","Real Velociraptors were turkey-sized, much smaller than their movie versions.","They used a large curved claw on each foot to pin and slash prey."]},
+  {name:"Spinosaurus",        cat:"Semi-Aquatic Predator",w:"7–9 tons",h:"14–18 feet",t:"Cretaceous Period",  loc:"North Africa",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Spinosaurus_BW.jpg/600px-Spinosaurus_BW.jpg",
+   desc:"Spinosaurus was a giant semi-aquatic predator with a huge sail on its back. One of the longest meat-eating dinosaurs ever discovered.",
+   facts:["Spinosaurus defeated T. rex in Jurassic Park III.","It was adapted for swimming and hunting fish in rivers.","Its crocodile-like snout was perfectly shaped for catching slippery aquatic prey."]},
+  {name:"Mosasaurus",         cat:"Ocean Apex Predator",w:"15 tons",  h:"Up to 50 ft",t:"Late Cretaceous",   loc:"Ancient Oceans",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Mosasaurus_hoffmannii.jpg/600px-Mosasaurus_hoffmannii.jpg",
+   desc:"Mosasaurus was the giant marine reptile shown in Jurassic World's water shows. The undisputed apex predator of the prehistoric oceans.",
+   facts:["Mosasaurus could swallow enormous prey nearly whole.","It destroyed the Indominus Rex at the climax of Jurassic World.","It was fully aquatic, surfacing to breathe air just like modern whales."]},
+  {name:"Pteranodon",         cat:"Flying Reptile",   w:"20–25 kg",   h:"23 ft span", t:"Late Cretaceous",   loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Pteranodon_longiceps_mmartyniuk.png/600px-Pteranodon_longiceps_mmartyniuk.png",
+   desc:"Pteranodon was a giant flying reptile seen attacking visitors in Jurassic World. An excellent glider that soared above ancient oceans.",
+   facts:["Pteranodon had no teeth — it swallowed fish whole like a pelican.","It escaped from the aviary during the Jurassic World incident.","Its hollow bones kept its enormous body surprisingly lightweight."]},
+  {name:"Quetzalcoatlus",     cat:"Giant Aerial Predator",w:"200–250 kg",h:"16–18 ft tall",t:"Late Cretaceous",loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Quetzalcoatlus_NT.jpg/600px-Quetzalcoatlus_NT.jpg",
+   desc:"Quetzalcoatlus was one of the biggest flying animals ever to exist. Its wingspan matched a small airplane and it could walk on all four limbs.",
+   facts:["Its wingspan of up to 11 metres matched a small aircraft.","It could walk upright on all four limbs on the ground.","It likely hunted small animals by stalking them on the ground."]},
+  {name:"Triceratops",        cat:"Herbivore",        w:"6–12 tons",  h:"10 feet",    t:"Late Cretaceous",   loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Triceratops_liverestoration.png/600px-Triceratops_liverestoration.png",
+   desc:"Triceratops was a peaceful herbivore with three sharp horns and a giant neck frill. One of the most recognisable dinosaurs ever discovered.",
+   facts:["Triceratops used its three horns to fight predators including T. rex.","It was one of the strongest and most resilient herbivores of the Cretaceous.","Its large neck frill may have been brightly coloured for display."]},
+  {name:"Ankylosaurus",       cat:"Armoured Herbivore",w:"5–8 tons",  h:"5–6 feet",   t:"Late Cretaceous",   loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Ankylosaurus_dinosaur.png/600px-Ankylosaurus_dinosaur.png",
+   desc:"Ankylosaurus was a heavily armoured dinosaur with thick bony plates and a devastating tail club. It looked exactly like a living tank.",
+   facts:["Its tail club could break the leg bones of attacking predators.","Its thick armour plates made it nearly impossible for predators to bite through.","Even T. rex would have struggled to flip or bite through an adult Ankylosaurus."]},
+  {name:"Brachiosaurus",      cat:"Giant Herbivore",  w:"30–50 tons", h:"40–50 feet", t:"Jurassic Period",   loc:"North America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Giraffatitan_brancai_mounted.jpg/600px-Giraffatitan_brancai_mounted.jpg",
+   desc:"Brachiosaurus was one of the tallest dinosaurs shown in the original Jurassic Park. It could comfortably reach the tops of the tallest trees.",
+   facts:["Brachiosaurus was the first dinosaur ever seen in Jurassic Park (1993).","It could reach treetops easily with its enormously long neck.","It had longer front legs than back legs, giving it a giraffe-like posture."]},
+  {name:"Indominus Rex",      cat:"Hybrid — Fictional",w:"8–10 tons", h:"20 feet",    t:"Fictional Hybrid",  loc:"Jurassic World Lab",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Tyrannosaurus_Rex_Skeleton.jpg/600px-Tyrannosaurus_Rex_Skeleton.jpg",
+   desc:"Indominus Rex was the main villain dinosaur in Jurassic World (2015). A lab-created hybrid engineered from multiple species' DNA.",
+   facts:["It was created using mixed dinosaur DNA including T. rex, Velociraptor, and Carnotaurus.","It could camouflage its entire body like a cuttlefish.","Its intelligence exceeded what scientists had predicted, leading to its escape."]},
+  {name:"Indoraptor",         cat:"Hybrid — Fictional",w:"1 ton",     h:"10 feet",    t:"Fictional Hybrid",  loc:"Fallen Kingdom Lab",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Velociraptor_mongoliensis_1.jpg/600px-Velociraptor_mongoliensis_1.jpg",
+   desc:"Indoraptor was a dangerous hybrid dinosaur designed as a weapon in Jurassic World: Fallen Kingdom. Stealthy, intelligent, and deadly.",
+   facts:["Indoraptor was a prototype weapon hybrid — only one was ever created.","It could be given specific targets to hunt using a laser-and-sound command system.","It hunted humans through a mansion in Fallen Kingdom's climax."]},
+  {name:"Giganotosaurus",     cat:"Giant Predator",   w:"8–10 tons",  h:"13 feet",    t:"Late Cretaceous",   loc:"South America",
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Tyrannosaurus_Rex_Skeleton.jpg/600px-Tyrannosaurus_Rex_Skeleton.jpg",
+   desc:"Giganotosaurus was the giant villain predator in Jurassic World Dominion. One of the largest meat-eating dinosaurs ever to exist.",
+   facts:["Giganotosaurus fought T. rex in the climax of Jurassic World Dominion.","Its skull was actually longer than T. rex's, though its bite force was weaker.","It hunted giant long-necked sauropods in prehistoric South America."]}
+];
+
+// ── PAGE DATA ──
+const PAGES={
+  trex:{
+    tag:"Featured Specimen · Late Cretaceous",
+    title:"Tyrannosaurus Rex",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Tyrannosaurus_Rex_Skeleton.jpg/800px-Tyrannosaurus_Rex_Skeleton.jpg",
+    stats:[{l:"Period",v:"68–66 Ma"},{l:"Length",v:"Up to 13 m"},{l:"Weight",v:"5–9 tonnes"},{l:"Diet",v:"Carnivore"}],
+    body:`<p class="ov-body"><strong>Tyrannosaurus rex</strong> was a massive predatory dinosaur that lived in western North America about 68–66 million years ago, during the Late Cretaceous. Known as the "king of the tyrant lizards," it is one of the most studied and iconic dinosaurs in history, symbolising apex predation at the very end of the Mesozoic Era.</p>
+    <p class="ov-sh">Anatomy and Locomotion</p>
+    <p class="ov-body">T. rex was a bipedal theropod with a colossal skull — up to 1.5 metres (5 ft) long — balanced by a heavy tail. Its jaws held about 60 serrated teeth, each up to 20 cm (8 inches) long, and could exert a bite force exceeding <strong>35,000 newtons</strong>, among the strongest of any land animal ever. Despite its huge body, it likely walked at 12–20 miles per hour. The short, muscular forelimbs ended in two clawed fingers whose precise function remains debated — possibly aiding in grasping mates or rising from a prone position.</p>
+    <p class="ov-sh">Habitat and Behaviour</p>
+    <p class="ov-body">Fossils from formations such as Hell Creek (Montana), Lance (Wyoming), and Frenchman (Saskatchewan) indicate that T. rex inhabited humid river valleys and floodplains rich in vegetation and prey. It fed on large herbivores such as <em>Triceratops</em> and <em>Edmontosaurus</em>, and likely scavenged when opportunities arose. Evidence of tooth marks on other tyrannosaur bones suggests possible intraspecific combat or even cannibalism.</p>
+    <p class="ov-sh">Key Facts</p>
+    <ul class="ov-facts">
+      <li><strong>Period:</strong> Late Cretaceous — 68 to 66 million years ago</li>
+      <li><strong>Length:</strong> Up to 13 m (43 ft)</li>
+      <li><strong>Weight:</strong> 5–9 metric tonnes (estimated)</li>
+      <li><strong>Diet:</strong> Carnivorous — apex predator</li>
+      <li><strong>Discovery:</strong> First formally described in 1905 by Henry Fairfield Osborn</li>
+    </ul>
+    <p class="ov-sh">An Interesting Fact</p>
+    <p class="ov-body">T. rex's bite force was so powerful it could <strong>crush the bones</strong> of other dinosaurs completely — making it one of the most destructive predators ever known on land. Modern CT scanning of its skull has revealed bone-crushing capabilities far beyond any living predator.</p>
+    <div class="ov-dark">
+      <p class="ov-sh">Specimen Data</p>
+      <div class="ov-keybox-row"><span class="ov-keybox-lbl">Period</span><span class="ov-keybox-val">Late Cretaceous Period — approx. 68–66 million years ago</span></div>
+      <div class="ov-keybox-row"><span class="ov-keybox-lbl">Length</span><span class="ov-keybox-val">About 40 feet (12–13 metres)</span></div>
+      <div class="ov-keybox-row"><span class="ov-keybox-lbl">Height</span><span class="ov-keybox-val">Around 12–15 feet (3.5–4.5 metres)</span></div>
+      <div class="ov-keybox-row"><span class="ov-keybox-lbl">Weight</span><span class="ov-keybox-val">Nearly 8–10 tons (7,000–9,000 kg)</span></div>
+    </div>`
+  },
+
+  explorenow:{
+    tag:"Jurassic World · Full Dinosaur Roster",
+    title:"Explore Now",
+    img:"",
+    stats:[{l:"Dinosaurs",v:"12"},{l:"Hybrids",v:"2"},{l:"Era",v:"Mesozoic"},{l:"Status",v:"Extinct"}],
+    body:`<p class="ov-body"><strong>Step into the prehistoric world</strong> and discover the giants that once ruled Earth. From the terrifying T. rex to the ocean titan Mosasaurus, explore every dinosaur from the Jurassic World universe — learn how they lived, hunted, and what made each one unique.</p>
+    <p class="ov-sh">Jurassic World Dinosaur Roster</p>
+    <div class="dino-grid" id="dino-grid"></div>`
+  },
+
+  dinosaurs:{
+    tag:"Gallery · Mesozoic Era",
+    title:"Dinosaurs",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624247/01_udnber.png",
+    stats:[{l:"First Appeared",v:"230 Ma"},{l:"Ruled Earth",v:"160+ Myr"},{l:"Extinct",v:"66 Ma"},{l:"Survivors",v:"Birds"}],
+    body:`<p class="ov-body"><strong>Dinosaurs</strong> were giant reptiles that lived on Earth millions of years ago during the Mesozoic Era. They came in many shapes and sizes — some were huge meat-eaters while others were peaceful plant-eaters. Dinosaurs ruled the Earth for over <strong>160 million years</strong> before becoming extinct.</p>
+    <p class="ov-sh">Origin</p>
+    <p class="ov-body">Dinosaurs first appeared around <strong>230 million years ago</strong> during the Triassic Period. Scientists believe they evolved from small reptile ancestors. Over time, they spread across all continents and evolved into thousands of different species.</p>
+    <p class="ov-sh">Three Great Periods</p>
+    <ul class="ov-facts">
+      <li><strong>Triassic Period</strong> — First dinosaurs appeared; small and bipedal, sharing the world with early mammals and reptiles</li>
+      <li><strong>Jurassic Period</strong> — Dinosaurs became larger and far more powerful; giants like Brachiosaurus and Stegosaurus dominated</li>
+      <li><strong>Cretaceous Period</strong> — The last age of dinosaurs; T. rex, Triceratops, and Velociraptors ruled before extinction</li>
+    </ul>
+    <p class="ov-sh">The Great Extinction</p>
+    <p class="ov-body">Dinosaurs became extinct about <strong>66 million years ago</strong>. Scientists believe a giant asteroid struck Earth near present-day Mexico. This caused massive fires, dust clouds blocking sunlight, severe climate change, and the collapse of food chains — leading to the extinction of most dinosaur species within thousands of years.</p>
+    <p class="ov-sh">Fossils</p>
+    <p class="ov-body">Fossils are the preserved bones, footprints, eggs, and remains of dinosaurs found inside ancient rocks. Scientists called <strong>palaeontologists</strong> study these fossils to learn how dinosaurs looked, moved, hunted, and lived millions of years ago.</p>
+    <p class="ov-sh">Interesting Facts</p>
+    <ul class="ov-facts">
+      <li>Some dinosaurs were as small as chickens, while others were bigger than five-storey buildings</li>
+      <li>Birds today are considered the closest living relatives of dinosaurs — they evolved directly from feathered theropods</li>
+      <li>Dinosaur fossils have been found on every continent on Earth, including Antarctica</li>
+      <li>A new dinosaur species is discovered and described by scientists approximately once per week globally</li>
+    </ul>`
+  },
+
+  ancientlife:{
+    tag:"Gallery · Precambrian to Mesozoic",
+    title:"Ancient Life on Earth",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624374/02_pmvxxl.png",
+    stats:[{l:"Oldest Life",v:"3.7 Ga"},{l:"Multicellular",v:"600 Ma"},{l:"Land Animals",v:"430 Ma"},{l:"First Fish",v:"530 Ma"}],
+    body:`<p class="ov-body">Life on Earth has existed for over <strong>3.7 billion years</strong>. The story begins not with dinosaurs or even fish, but with microscopic single-celled organisms that fundamentally transformed our atmosphere and set the stage for all the complexity that followed.</p>
+    <p class="ov-sh">Timeline of Ancient Life</p>
+    <div class="tl-row"><span class="tl-date">3.7 Ga</span><div class="tl-content"><div class="tl-title">Oldest Life — Stromatolites</div><div class="tl-body">The oldest evidence of life comes from stromatolites — layered structures built by microscopic bacteria. These organisms used photosynthesis to release oxygen into Earth's atmosphere, slowly and permanently changing the planet forever.</div></div></div>
+    <div class="tl-row"><span class="tl-date">600 Ma</span><div class="tl-content"><div class="tl-title">Multicellular Life — Ediacaran Fauna</div><div class="tl-body">The Ediacaran fauna were among the first large multicellular organisms. These strange soft-bodied creatures lived in oceans long before dinosaurs and looked very different from any modern animal.</div></div></div>
+    <div class="tl-row"><span class="tl-date">541 Ma</span><div class="tl-content"><div class="tl-title">Cambrian Explosion</div><div class="tl-body">During the Cambrian Explosion, life evolved with extraordinary speed. Nearly all major animal groups appeared within a short geological timeframe, including early arthropods, worms, and primitive sea creatures.</div></div></div>
+    <div class="tl-row"><span class="tl-date">530 Ma</span><div class="tl-content"><div class="tl-title">First Fish</div><div class="tl-body">The earliest fish appeared in ancient oceans. These primitive vertebrates eventually evolved into sharks, amphibians, reptiles, dinosaurs, birds, and ultimately mammals.</div></div></div>
+    <div class="tl-row"><span class="tl-date">470 Ma</span><div class="tl-content"><div class="tl-title">Land Plants</div><div class="tl-body">Plants began colonising land for the first time. Moss-like plants spread across rocks and soil, helping create oxygen-rich environments and preparing Earth for future forests and land animals.</div></div></div>
+    <div class="tl-row"><span class="tl-date">430 Ma</span><div class="tl-content"><div class="tl-title">First Land Animals</div><div class="tl-body">Small arthropods such as millipedes and scorpions became the first animals to live fully on land. They survived in damp environments near early plants.</div></div></div>
+    <div class="tl-row"><span class="tl-date">375 Ma</span><div class="tl-content"><div class="tl-title">Tiktaalik — The "Fishapod"</div><div class="tl-body">Tiktaalik was a transitional creature between fish and four-legged animals. It had fins with bone structures similar to arms and could support its own weight in shallow water — a pivotal moment in vertebrate evolution.</div></div></div>
+    <div class="tl-row"><span class="tl-date">320 Ma</span><div class="tl-content"><div class="tl-title">Age of Reptiles</div><div class="tl-body">Reptiles evolved with waterproof eggs, allowing them to survive away from water entirely. This key adaptation eventually led to dinosaurs dominating the Earth.</div></div></div>
+    <div class="tl-row"><span class="tl-date">230–66 Ma</span><div class="tl-content"><div class="tl-title">Dinosaurs Rule Earth</div><div class="tl-body">Dinosaurs became the dominant land animals during the Triassic, Jurassic, and Cretaceous periods. Some were giant predators, while others were peaceful herbivores the size of houses.</div></div></div>
+    <div class="tl-row"><span class="tl-date">150 Ma</span><div class="tl-content"><div class="tl-title">First Birds</div><div class="tl-body">Some small feathered dinosaurs evolved into birds. Creatures like <em>Archaeopteryx</em> showed features of both reptiles and modern birds, bridging the gap between the two.</div></div></div>
+    <div class="tl-row"><span class="tl-date">66 Ma</span><div class="tl-content"><div class="tl-title">Mass Extinction</div><div class="tl-body">A giant asteroid impact caused the extinction of non-avian dinosaurs and many other species. Dust and climate changes blocked sunlight and destroyed ecosystems worldwide.</div></div></div>
+    <p class="ov-sh">Why Ancient Life Matters</p>
+    <p class="ov-body">Ancient life shows how organisms adapt to extreme environmental change. Earth has experienced five major mass extinctions, yet life repeatedly recovered and evolved into extraordinary new forms. Studying ancient life teaches us how oxygen transformed our atmosphere, how plants changed the climate, how animals moved from oceans to land, and how modern species are connected to ancient ancestors.</p>`
+  },
+
+  minerals:{
+    tag:"Gallery · Earth Sciences",
+    title:"Minerals & Gemstones",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624256/04_get63z.png",
+    stats:[{l:"Known Minerals",v:"5,800+"},{l:"Gem Species",v:"~130"},{l:"Oldest Crystal",v:"4.4 Ga"},{l:"Hardest",v:"Diamond 10"}],
+    body:`<p class="ov-body">Scientists have identified more than <strong>5,800 different minerals</strong> on Earth, each with unique chemical compositions and crystal structures. Around 130 of these are considered gemstones because of their beauty, rarity, durability, and ability to reflect light magnificently.</p>
+    <p class="ov-sh">How Minerals Form</p>
+    <ul class="ov-facts">
+      <li><strong>Igneous Formation</strong> — Minerals crystallise when molten magma or lava cools. Quartz, feldspar, mica, and olivine are common igneous minerals found in volcanic rocks</li>
+      <li><strong>Sedimentary Formation</strong> — Minerals form when water evaporates or dissolved chemicals settle out of lakes and oceans. Salt, gypsum, and calcite often form this way</li>
+      <li><strong>Metamorphic Formation</strong> — Extreme heat and pressure inside Earth transform existing minerals into new forms. Garnet, jade, and graphite are created during metamorphism</li>
+      <li><strong>Hydrothermal Formation</strong> — Hot underground fluids rich in dissolved minerals move through rock cracks, forming spectacular crystals like gold, fluorite, and amethyst</li>
+    </ul>
+    <p class="ov-sh">Types of Gemstones</p>
+    <div class="gem-cols">
+      <div class="gem-box"><h4>Precious Gemstones</h4><ul><li>Diamond</li><li>Ruby</li><li>Sapphire</li><li>Emerald</li></ul></div>
+      <div class="gem-box"><h4>Semi-Precious Gemstones</h4><ul><li>Amethyst</li><li>Opal</li><li>Topaz</li><li>Garnet</li><li>Aquamarine</li><li>Turquoise</li></ul></div>
+    </div>
+    <p class="ov-sh">Colours in Minerals</p>
+    <ul class="ov-facts">
+      <li>Chromium gives emeralds their rich green colour</li>
+      <li>Iron gives amethyst its distinctive purple shades</li>
+      <li>Copper creates turquoise's unique blue-green colours</li>
+      <li>Trace impurities and crystal structure together determine each mineral's final appearance</li>
+    </ul>
+    <p class="ov-sh">Highlights of the Collection</p>
+    <ul class="ov-facts">
+      <li>A <strong>4.4-billion-year-old zircon crystal</strong> from Jack Hills, Australia — the oldest known material on Earth</li>
+      <li>A <strong>680 kg amethyst geode</strong> from Uruguay preserved inside its original volcanic rock matrix</li>
+      <li>Laboratory-grown bismuth crystals with iridescent rainbow metallic stair-step patterns</li>
+      <li>The "Scorpion" opal from Lightning Ridge, Australia, displaying full spectral play-of-colour</li>
+    </ul>
+    <p class="ov-sh">Interesting Facts</p>
+    <ul class="ov-facts">
+      <li>Diamonds form more than 150 km below Earth's surface under extreme heat and pressure</li>
+      <li>Some gemstones glow brilliantly under ultraviolet light — a phenomenon called fluorescence</li>
+      <li>Quartz crystals can produce electricity when squeezed — this is called the piezoelectric effect</li>
+      <li>Opals contain tiny water molecules trapped permanently inside their structure</li>
+      <li>Gold is so soft and malleable it can be shaped by simple hand tools</li>
+    </ul>`
+  },
+
+  fossils:{
+    tag:"Gallery · Palaeontology",
+    title:"Fossils",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624247/01_udnber.png",
+    stats:[{l:"Oldest Fossil",v:"3.5 Ga"},{l:"Types",v:"Body & Trace"},{l:"Process",v:"Permineralisation"},{l:"Rarity",v:"< 0.1% of life"}],
+    body:`<p class="ov-body">A fossil is <strong>preserved evidence of ancient life</strong>. Fossils may include bones, teeth, shells, footprints, eggs, plant leaves, and even chemical traces of ancient organisms. Each fossil acts like a time capsule from prehistoric Earth — and fewer than 0.1% of all organisms that ever lived left any trace at all.</p>
+    <p class="ov-sh">How Fossils Form</p>
+    <ul class="ov-facts">
+      <li><strong>Permineralisation</strong> — Minerals slowly fill pores inside bones or wood, preserving the structure in stone. Most dinosaur fossils form this way over millions of years</li>
+      <li><strong>Compression Fossils</strong> — Plants or soft organisms buried under sediment become flattened into thin carbon layers, preserving outlines in remarkable detail</li>
+      <li><strong>Amber Preservation</strong> — Tree resin traps insects, feathers, and tiny animals. Over time the resin hardens into amber, preserving specimens with extraordinary clarity</li>
+      <li><strong>Trace Fossils</strong> — Footprints, burrows, bite marks, and fossilised dung (coprolites) preserve ancient behaviour rather than the organism itself</li>
+      <li><strong>Moulding and Casting</strong> — A buried shell or bone dissolves and leaves a hollow mould; minerals later fill the space to form a natural cast fossil</li>
+    </ul>
+    <p class="ov-sh">Famous Fossils</p>
+    <ul class="ov-facts">
+      <li><strong>Dinosaur Fossils</strong> — Large skeletons of prehistoric reptiles such as Tyrannosaurus rex and Triceratops, often found in remote badlands formations</li>
+      <li><strong>Ammonites</strong> — Ancient marine animals with beautiful spiral shells found in ocean sediments worldwide</li>
+      <li><strong>Trilobites</strong> — Small armoured sea creatures that lived hundreds of millions of years ago — one of the most common fossils found</li>
+      <li><strong>Mammoth Fossils</strong> — Ice Age giants preserved in frozen ground with hair and even skin still attached in remarkable condition</li>
+    </ul>
+    <p class="ov-sh">Notable Specimens Here</p>
+    <ul class="ov-facts">
+      <li>An intact <em>Mosasaurus</em> skull recovered from Morocco</li>
+      <li>A 2-metre ammonite preserved inside its original limestone rock matrix</li>
+      <li>A nearly complete <em>Ichthyosaur</em> fossil with preserved skin impressions — one of only a dozen worldwide</li>
+      <li>Fossilised dinosaur eggs showing embryo development inside</li>
+      <li>Amber containing prehistoric insects over 100 million years old</li>
+    </ul>
+    <p class="ov-sh">Interesting Facts</p>
+    <ul class="ov-facts">
+      <li>Some dinosaur footprints are larger than car tyres</li>
+      <li>Fossilised poop is called a coprolite — and it can tell scientists exactly what a dinosaur ate</li>
+      <li>Amber fossils can preserve tiny hairs, feathers, and even ancient DNA fragments</li>
+      <li>Fossils have been discovered on every continent on Earth, including Antarctica</li>
+      <li>Some fossils are so detailed that individual skin scales and colour patterns are still visible</li>
+    </ul>`
+  },
+
+  learnmore:{
+    tag:"Education · Natural History",
+    title:"Learn More About Dinosaurs",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624236/03_hcp3jc.png",
+    stats:[{l:"Species Known",v:"1,000+"},{l:"Era",v:"Mesozoic"},{l:"Ruled Earth",v:"160+ Myr"},{l:"Science",v:"Palaeontology"}],
+    body:`<p class="ov-body">Step into the prehistoric world and discover the giants that once ruled Earth. Learn how dinosaurs <strong>lived, hunted, evolved, and became extinct</strong> millions of years ago. Explore powerful predators, giant herbivores, flying reptiles, marine monsters, fossils, and the science behind ancient life.</p>
+    <p class="ov-body">From <em>Tyrannosaurus rex</em> to <em>Mosasaurus</em>, uncover the secrets of Earth's most fascinating creatures through fossils, discoveries, and modern palaeontology. Every bone, footprint, and egg tells a story waiting to be understood.</p>
+    <p class="ov-sh">What You Will Discover</p>
+    <ul class="ov-facts">
+      <li>How dinosaurs evolved from small reptile ancestors 230 million years ago into the largest land animals ever</li>
+      <li>The science of palaeontology — how scientists excavate, study, and reconstruct ancient life from fossil evidence</li>
+      <li>Why the asteroid impact 66 million years ago ended the Age of Dinosaurs almost instantly in geological terms</li>
+      <li>How birds today are the direct living descendants of feathered theropod dinosaurs</li>
+      <li>The difference between real prehistoric animals and their Hollywood adaptations in the Jurassic World franchise</li>
+    </ul>
+    <div class="ov-dark">
+      <p class="ov-sh">Start Exploring</p>
+      <p class="ov-body">Use the gallery buttons to explore Dinosaurs, Ancient Life, Minerals, and Fossils in detail. Each section contains real scientific information, timelines, and specimen data from our collection.</p>
+    </div>`
+  },
+
+  educational:{
+    tag:"Our Approach · Education",
+    title:"Educational",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624374/02_pmvxxl.png",
+    stats:[{l:"Programmes",v:"60+"},{l:"Languages",v:"12"},{l:"Schools/yr",v:"4,000"},{l:"Online",v:"Free"}],
+    body:`<p class="ov-body">This exhibit provides a <strong>scientifically accurate</strong> exploration of dinosaurs, fossils, minerals, and ancient life. It encourages curiosity, critical thinking, and a deep understanding of Earth's natural history through real fossil evidence, geological research, and palaeontological discoveries.</p>
+    <p class="ov-sh">Faculty</p>
+    <p class="ov-body">Our faculty includes experienced palaeontologists, geologists, fossil researchers, and science educators dedicated to studying and preserving prehistoric life. Their research and educational work help visitors of all ages understand the evolution of life on Earth.</p>
+    <p class="ov-sh">Rewards & Achievements</p>
+    <ul class="ov-facts">
+      <li>Recognised for excellence in science education and fossil preservation</li>
+      <li>Featured rare prehistoric specimens and geological collections from every major era</li>
+      <li>Conducted educational workshops and student research programmes across 190 countries</li>
+      <li>Supported public awareness of palaeontology and Earth sciences globally</li>
+      <li>Awarded for outstanding contributions to natural history exhibitions and scientific learning</li>
+    </ul>
+    <p class="ov-sh">How We Teach</p>
+    <ul class="ov-facts">
+      <li>Object-based learning: children and students hold real fossils, meteorites, and mineral specimens</li>
+      <li>Inquiry-led workshops that mirror actual scientific method — observe, hypothesise, test, conclude</li>
+      <li>Multilingual resources in 12 languages, including British Sign Language video guides</li>
+      <li>Teacher training programmes helping educators bring natural history into every curriculum subject</li>
+    </ul>`
+  },
+
+  authentic:{
+    tag:"Scientific Research · Authenticity",
+    title:"Authentic",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624256/04_get63z.png",
+    stats:[{l:"Real Specimens",v:"80M+"},{l:"Oldest Item",v:"4.4 Ga"},{l:"Countries",v:"190+"},{l:"Verified",v:"100%"}],
+    body:`<p class="ov-body">Dinosaurs are studied through <strong>real fossil evidence</strong>, geological records, and scientific research conducted by palaeontologists around the world. Every discovery — from fossilised bones and footprints to preserved eggs and skin impressions — helps scientists accurately reconstruct prehistoric life.</p>
+    <p class="ov-body">Modern technologies such as <strong>CT scanning</strong>, radiometric dating, and 3D modelling allow researchers to study dinosaur anatomy, behaviour, movement, and evolution with increasing precision. Nothing displayed in our collection is fabricated or exaggerated.</p>
+    <p class="ov-sh">Research Methods</p>
+    <ul class="ov-facts">
+      <li><strong>CT Scanning</strong> — Allows scientists to see inside fossil bones without damaging them, revealing internal structures and even brain cavities</li>
+      <li><strong>Radiometric Dating</strong> — Measures radioactive decay in rock layers to determine the precise age of fossils with great accuracy</li>
+      <li><strong>3D Modelling</strong> — Digital reconstructions allow scientists to simulate how dinosaurs moved, breathed, and hunted</li>
+      <li><strong>Chemical Analysis</strong> — Isotope analysis of fossil teeth reveals what dinosaurs ate and what climate they lived in</li>
+    </ul>
+    <p class="ov-sh">Provenance & Integrity</p>
+    <ul class="ov-facts">
+      <li>All fossils acquired after 1970 fully comply with UNESCO cultural property conventions</li>
+      <li>Every specimen carries a unique catalogue number traceable directly to its original field notes</li>
+      <li>Our conservation team of 40 specialists maintains collection stability to museum-grade standards</li>
+      <li>We actively collaborate with countries of origin on shared stewardship and repatriation where appropriate</li>
+    </ul>`
+  },
+
+  inspiring:{
+    tag:"Our Impact · Inspiration",
+    title:"Inspiring",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624251/05_kz1tyu.png",
+    stats:[{l:"Annual Visitors",v:"5M"},{l:"Online Reach",v:"50M"},{l:"Scientists",v:"300+"},{l:"Est.",v:"1881"}],
+    body:`<p class="ov-body">The story of dinosaurs and ancient life <strong>inspires us to explore the unknown</strong>, ask questions, and understand the history of our planet. Every fossil discovery reveals a new chapter of Earth's past and reminds us how life can adapt, evolve, and survive through millions of years of dramatic change.</p>
+    <p class="ov-body">Through science, curiosity becomes knowledge — and knowledge inspires future generations of explorers, researchers, and innovators who will shape our world for the better.</p>
+    <p class="ov-sh">Stories of Impact</p>
+    <ul class="ov-facts">
+      <li>Survey data shows <strong>72% of palaeontologists</strong> cite a childhood museum visit as their primary career inspiration</li>
+      <li>Our "Nature Live" daily talks have been watched over 12 million times on YouTube</li>
+      <li>40,000 students have participated in our Young Scientist programme since 2010, with 18% going on to study natural sciences</li>
+      <li>Our travelling exhibition has reached 34 countries and 8 million visitors since 2015</li>
+    </ul>
+    <div class="ov-dark">
+      <p class="ov-sh">The Next Generation</p>
+      <p class="ov-body">The child who walks into REX today might discover a new species, lead a conservation breakthrough, or make the next great fossil find. That possibility drives everything we do. Every exhibit, every label, every specimen placement is designed with that child in mind.</p>
+    </div>`
+  },
+
+  visit:{
+    tag:"Plan Your Visit",title:"Visit Us",img:"",
+    stats:[{l:"Hours",v:"9am–6pm"},{l:"Days",v:"Tue–Sun"},{l:"Admission",v:"Free"},{l:"Café",v:"Open Daily"}],
+    body:`<p class="ov-body">The REX Natural History Museum is located in the heart of the city, housed in a Grade I listed building. Our galleries span four floors and over <strong>80 million specimens</strong>, making it one of the largest natural history collections on the planet.</p>
+    <p class="ov-sh">Getting Here</p>
+    <ul class="ov-facts">
+      <li>Underground: South Kensington station (2-minute walk via Exhibition Road tunnel)</li>
+      <li>Bus: Routes 14, 49, 70, 74, 345, 360, 414, and C1 stop nearby</li>
+      <li>Cycling: Secure bike storage available at the main entrance</li>
+    </ul>
+    <p class="ov-sh">Accessibility</p>
+    <ul class="ov-facts">
+      <li>Full wheelchair access throughout all galleries</li>
+      <li>Audio guides available in 12 languages at the information desk</li>
+      <li>Quiet hours every Tuesday morning 9–10am for sensory-sensitive visitors</li>
+      <li>BSL-interpreted tours available — book 48 hours in advance</li>
+    </ul>`
+  },
+
+  exhibitions:{
+    tag:"What's On · 2026",title:"Exhibitions",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624251/05_kz1tyu.png",
+    stats:[{l:"Permanent",v:"12 Galleries"},{l:"Temporary",v:"3 Active"},{l:"Species",v:"80M+"},{l:"Entry",v:"Free"}],
+    body:`<p class="ov-body">From our permanent dinosaur halls to rotating temporary exhibitions, there is always something new to discover at REX. Each exhibition is developed in close collaboration with leading researchers and institutions worldwide.</p>
+    <p class="ov-sh">Current Temporary Exhibitions</p>
+    <ul class="ov-facts">
+      <li><strong>Giants of the Deep</strong> (until Sept 2026) — Full-scale reconstructions of Mosasaurus and Megalodon, the apex predators of prehistoric oceans</li>
+      <li><strong>Born from Stars</strong> (until Dec 2026) — The chemistry of life, tracing every atom in your body back to stellar nucleosynthesis</li>
+      <li><strong>Colour in Deep Time</strong> (opens July 2026) — How scientists reconstruct the colours of extinct animals using microscopic pigment analysis</li>
+    </ul>
+    <p class="ov-sh">Permanent Galleries</p>
+    <ul class="ov-facts">
+      <li>Dinosaur Hall — Our iconic cathedral-like space with full dinosaur reconstructions</li>
+      <li>Mineral Gallery — Over 4,500 specimens including the world's largest amethyst geode</li>
+      <li>Human Evolution — 7 million years of hominin history traced through fossils and artefacts</li>
+      <li>Ocean Hall — 25-metre whale model suspended from a vaulted ceiling</li>
+    </ul>`
+  },
+
+  discover:{
+    tag:"Research & Discovery",title:"Discover",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624374/02_pmvxxl.png",
+    stats:[{l:"Scientists",v:"300+"},{l:"Publications",v:"400/yr"},{l:"Specimens",v:"80M+"},{l:"Countries",v:"190+"}],
+    body:`<p class="ov-body">Behind the public galleries, REX is a <strong>world-leading research institution</strong>. Over 300 scientists work across our departments — from entomology to palaeontology — generating over 400 peer-reviewed publications each year.</p>
+    <p class="ov-sh">Current Research Highlights</p>
+    <ul class="ov-facts">
+      <li>Genomic sequencing of the woolly mammoth genome, advancing de-extinction feasibility studies</li>
+      <li>Deep-sea expedition cataloguing previously undescribed bioluminescent species in the Mariana Trench</li>
+      <li>CT scanning of 300 dinosaur eggs from Mongolia to study embryo development non-destructively</li>
+      <li>Climate reconstruction using 400-million-year-old tree rings from Devonian fossil forests</li>
+    </ul>
+    <p class="ov-sh">Citizen Science</p>
+    <p class="ov-body">You can contribute to real research through our DigiVol platform, where volunteers help digitise and transcribe specimen labels. Over 200,000 volunteers worldwide have contributed 6 million data points in the past decade.</p>`
+  },
+
+  learn:{
+    tag:"Education",title:"Learn",
+    img:"https://res.cloudinary.com/dsdxaxkiz/image/upload/v1779624236/03_hcp3jc.png",
+    stats:[{l:"Schools/yr",v:"4,000"},{l:"Programmes",v:"60+"},{l:"Ages",v:"3–18"},{l:"Online",v:"Free"}],
+    body:`<p class="ov-body">Education sits at the heart of everything we do. Each year over <strong>4,000 schools</strong> visit REX, and millions more access our free learning resources online.</p>
+    <p class="ov-sh">School Programmes</p>
+    <ul class="ov-facts">
+      <li>Curriculum-linked workshops for all key stages, led by museum educators in dedicated teaching labs</li>
+      <li>Real fossil handling sessions — every child holds something 300 million years old</li>
+      <li>Scientist for a Day — students use microscopes, casts, and UV lamps just like real researchers</li>
+      <li>Digital live sessions streamed directly to classrooms globally, completely free</li>
+    </ul>
+    <p class="ov-sh">Self-Directed Learning</p>
+    <ul class="ov-facts">
+      <li>Our free online learning hub contains 600+ articles, videos, and interactive timelines</li>
+      <li>Monthly public lectures by world-leading scientists, open to everyone</li>
+      <li>The REX Podcast — weekly episodes exploring new discoveries in natural history</li>
+    </ul>`
+  },
+
+  about:{
+    tag:"Our Story",title:"About REX",img:"",
+    stats:[{l:"Founded",v:"1881"},{l:"Visitors/yr",v:"5M"},{l:"Staff",v:"900+"},{l:"Collection",v:"80M items"}],
+    body:`<p class="ov-body">The REX Natural History Museum was established in <strong>1881</strong> with a founding collection of 70,000 specimens. Today our collection has grown to over 80 million items spanning 4.5 billion years of Earth history.</p>
+    <p class="ov-sh">Our Mission</p>
+    <p class="ov-body">We exist to advance the understanding of the natural world. Through world-class research, extraordinary collections, and transformative public engagement, we work to inspire a new generation of scientists and conservationists. Admission to our permanent galleries has been free since 1877.</p>
+    <p class="ov-sh">Sustainability</p>
+    <ul class="ov-facts">
+      <li>Carbon neutral across all operations since 2024</li>
+      <li>90% of exhibits use LED lighting with heat-recovery systems</li>
+      <li>Our rooftop wildlife garden supports 250+ species of urban insects and birds</li>
+    </ul>
+    <div class="ov-dark">
+      <p class="ov-sh">Made by Varun</p>
+      <p class="ov-body">This website was designed and built by Varun — a passionate explorer of natural history and digital craft. Every pixel placed with purpose.</p>
+    </div>`
+  }
+};
+
+// ── OVERLAY ENGINE ──
+const overlay=document.getElementById('overlay');
+const ovc=document.getElementById('ovc');
+
+function op(id){
+  const p=PAGES[id];if(!p)return;
+  const imgH=p.img?`<img class="ov-img" src="${p.img}" alt="${p.title}" loading="lazy"/>`:'';
+  const statsH=p.stats.map(s=>`<div class="ov-stat"><div class="ov-sl">${s.l}</div><div class="ov-sv">${s.v}</div></div>`).join('');
+  ovc.innerHTML=`
+    <button class="ov-back" onclick="cp()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back
+    </button>
+    <div class="ov-tag">${p.tag}</div>
+    <h1 class="ov-title">${p.title}</h1>
+    <div class="ov-div"></div>
+    ${imgH}
+    <div class="ov-stats">${statsH}</div>
+    ${p.body}
+  `;
+  overlay.classList.remove('closing');
+  overlay.classList.add('open');
+  overlay.scrollTop=0;
+  document.body.style.overflow='hidden';
+  // build dino grid if explore now
+  if(id==='explorenow'){
+    const g=document.getElementById('dino-grid');
+    if(g) g.innerHTML=ROSTER.map(d=>`
+      <div class="dcard">
+        <img class="dcard-img" src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="dcard-body">
+          <div class="dcard-cat">${d.cat}</div>
+          <div class="dcard-name">${d.name}</div>
+          <p class="dcard-desc">${d.desc}</p>
+          <div class="dcard-row">
+            <span class="dcard-stat"><span class="dcard-sl">Weight</span><span class="dcard-sv">${d.w}</span></span>
+            <span class="dcard-stat"><span class="dcard-sl">Height</span><span class="dcard-sv">${d.h}</span></span>
+            <span class="dcard-stat"><span class="dcard-sl">Period</span><span class="dcard-sv">${d.t}</span></span>
+            <span class="dcard-stat"><span class="dcard-sl">Location</span><span class="dcard-sv">${d.loc}</span></span>
+          </div>
+          <ul class="dcard-facts">${d.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function cp(){
+  overlay.classList.add('closing');
+  setTimeout(()=>{overlay.classList.remove('open','closing');document.body.style.overflow='';},230);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))cp();});
+
+// ── MAIN ──
+setTimeout(()=>{const v=document.getElementById('bgv');v.src=v.querySelector('source').src;v.load();v.classList.add('on');},2800);
+const ham=document.getElementById('ham'),mm=document.getElementById('mmenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mm.classList.toggle('on');});
+
+const iw=document.getElementById('iw');
+CHS.forEach((c,i)=>{
+  const img=document.createElement('img');
+  img.src=c.img;img.alt=c.name;img.loading='lazy';
+  if(i===active)img.classList.add('on');
+  iw.appendChild(img);
+});
+
+function renderList(){
+  const el=document.getElementById('chl');el.innerHTML='';
+  CHS.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='chi'+(i===active?' on':'');
+    d.innerHTML=`<span class="chn">${c.name}</span><span class="ca"><svg width="20" height="20" fill="none" stroke="#9ca3af" stroke-width="1" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>`;
+    d.onclick=()=>op(c.page);
+    el.appendChild(d);
+  });
+}
+renderList();
+
+function setChapter(i){
+  if(i===active)return;
+  iw.querySelectorAll('img').forEach((img,idx)=>img.classList.toggle('on',idx===i));
+  active=i;renderList();
+  const cn=document.getElementById('cn');
+  cn.style.cssText='transform:translateY(-16px);opacity:0;transition:none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    cn.textContent=String(i+1).padStart(2,'0');
+    cn.style.cssText='transform:translateY(16px);opacity:0;transition:none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{cn.style.cssText='transform:translateY(0);opacity:1;transition:transform .35s ease,opacity .35s ease';}));
+  }));
+  const cl=document.getElementById('clb');
+  cl.style.cssText='transform:translateY(-16px);opacity:0;transition:none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    cl.textContent=`Chapter 0${i+1}`;
+    cl.style.cssText='transform:translateY(16px);opacity:0;transition:none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{cl.style.cssText='transform:translateY(0);opacity:1;transition:transform .3s ease,opacity .3s ease';}));
+  }));
+}
+setInterval(()=>setChapter((active+1)%5),3500);
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const id=e.target.id;
+    if(id==='s2l'||id==='s2h')e.target.classList.add('on');
+    if(id==='prow'){[...document.querySelectorAll('.pb')].forEach((p,i)=>setTimeout(()=>p.classList.add('on'),280+i*90));}
+    if(id==='ptero')e.target.classList.add('on');
+    obs.unobserve(e.target);
+  });
+},{threshold:.08,rootMargin:'-40px'});
+['s2l','s2h','prow','ptero'].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+</script>
+</body>
+</html>
